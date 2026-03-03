@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #001a47;
+  --color-gold: #C5A059;
+  --color-gold-light: #D4AF37;
+  --color-gold-dark: #B8860B;
+  --color-background-light: #f5f6f8;
+  --color-background-dark: #0f1623;
+
+  --font-display: "Public Sans", sans-serif;
+  --font-serif: "Georgia", serif;
+}
+
+.gold-gradient {
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 50%, var(--color-gold-dark) 100%);
+}
+
+/* Scroll reveal animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+}
+
+.reveal.visible {
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.fade-up.visible {
+  animation-name: fadeInUp;
+}
+
+.reveal.fade-left.visible {
+  animation-name: fadeInLeft;
+}
+
+.reveal.fade-right.visible {
+  animation-name: fadeInRight;
+}
+
+html {
+  scroll-behavior: smooth;
+}
